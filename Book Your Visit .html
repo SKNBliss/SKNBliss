@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book | SKN Bliss Aesthetics</title>
+<meta name="claude:search" content="Appointment booking page for SKN Bliss Aesthetics, a luxury med spa. Choose Botox consultation, Botox, medical weight loss, vitamin shots or IV drips, then request a date and time. Ivory, charcoal and champagne gold design.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1ee;--text:#33262a;--muted:#7a6a6a;--gold:#8f6b68;--line:#e3d4cf;--ink:#7d5f5f;--on-ink:#f7f1ee;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1617;--text:#f3e8e4;--muted:#b5a29f;--gold:#d1a9a2;--line:#3d3032;--ink:#d9b5ae;--on-ink:#1d1617;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1617;--text:#f3e8e4;--muted:#b5a29f;--gold:#d1a9a2;--line:#3d3032;--ink:#d9b5ae;--on-ink:#1d1617;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-weight:300;line-height:1.6}
+.wrap{max-width:620px;margin:0 auto;padding:0 24px 56px}
+header{text-align:center;padding:44px 0 36px}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;letter-spacing:.34em;text-transform:uppercase}
+.logo small{display:block;font:400 .55rem Jost,sans-serif;letter-spacing:.42em;color:var(--gold);margin-top:3px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.1;margin:34px 0 10px}
+h1 em{color:var(--gold)}
+header p{color:var(--muted);margin:0}
+.rule{width:48px;height:1px;background:var(--gold);margin:0 auto}
+form{display:grid;gap:26px}
+.cap{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.chips{display:grid;gap:10px;margin-top:10px}
+.chips label{display:block;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:15px 18px;font-size:.98rem;letter-spacing:.01em;text-transform:none}
+.chips span small{color:var(--muted);font-size:.78rem}
+.chips input:checked+span{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.sub{display:none;margin-top:14px;padding:18px;border:1px solid var(--line)}.sub p{margin:0 0 12px;color:var(--muted);font-size:.92rem}.sub .chips{margin-top:0}.sub .chips span{padding:12px 14px;font-size:.92rem}
+.f{display:grid;gap:8px}
+input.t,select,textarea{width:100%;font:300 1rem Jost,sans-serif;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+select option{color:#1c1a18}
+input.t:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.btn{justify-self:center;background:var(--ink);color:var(--on-ink);border:1px solid var(--ink);padding:17px 40px;font:500 .72rem Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;width:100%}
+.btn:hover{background:transparent;color:var(--text)}
+.note{font-size:.78rem;color:var(--muted);text-align:center;margin:0}
+#done{display:none;text-align:center;border:1px solid var(--gold);padding:44px 28px}
+#done h2{font:400 2rem "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
+#done p{color:var(--muted);margin:0}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">SKN Bliss<small>Aesthetics</small></div>
+<h1>Book your <em>appointment</em></h1>
+<div class="rule" style="margin:16px auto"></div>
+<p>with Elizabeth Pulles, ARNP · Miami, FL</p>
+<p style="margin-top:6px">Choose a service and a time that suits you.</p>
+</header>
+
+<form id="f">
+<div>
+<div class="cap">Service</div>
+<div class="chips">
+<label><input type="radio" name="service" value="Botox consultation" checked><span>Botox consultation <small>Start here</small></span></label>
+<label><input type="radio" name="service" value="Botox treatment"><span>Botox treatment</span></label>
+<label><input type="radio" name="service" value="Medical weight loss consultation"><span>Medical weight loss</span></label>
+<label><input type="radio" name="service" value="Vitamin shot"><span>Vitamin shot</span></label>
+<label><input type="radio" name="service" value="IV drip"><span>IV drip</span></label>
+</div>
+<div class="sub" data-for="Botox consultation"><p>Every great result starts with a conversation. We’ll sit down one-on-one, and you’ll feel heard, never rushed or pressured. I’ll listen to your goals, answer your questions honestly and map out a natural, personalized plan that’s made for you. Your individuality is the blueprint.</p></div>
+<div class="sub" data-for="Botox treatment"><p>Select the areas you’d like treated. We’ll confirm the plan at your visit.</p>
+<div class="chips">
+<label><input type="checkbox" name="options" value="Forehead lines"><span>Forehead lines</span></label>
+<label><input type="checkbox" name="options" value="Frown lines (11s)"><span>Frown lines (11s)</span></label>
+<label><input type="checkbox" name="options" value="Crow’s feet"><span>Crow’s feet</span></label>
+<label><input type="checkbox" name="options" value="Neck"><span>Neck</span></label>
+<label><input type="checkbox" name="options" value="Trap Tox"><span>Trap Tox</span></label>
+<label><input type="checkbox" name="options" value="Hyperhidrosis (excessive sweating)"><span>Hyperhidrosis <small>excess sweating</small></span></label>
+<label><input type="checkbox" name="options" value="Not sure, help me decide"><span>Not sure, help me decide</span></label>
+</div></div>
+<div class="sub" data-for="Medical weight loss consultation"><p>A one-on-one visit to review your health history and goals, and see whether a medical weight loss program is right for you.</p></div>
+<div class="sub" data-for="Vitamin shot"><p>Select the shots you’re interested in. We’ll confirm what we currently have available when we reach out.</p>
+<div class="chips">
+<label><input type="checkbox" name="options" value="B12"><span>B12 <small>energy support</small></span></label>
+<label><input type="checkbox" name="options" value="B-Complex"><span>B-Complex <small>everyday wellness</small></span></label>
+<label><input type="checkbox" name="options" value="Biotin"><span>Biotin <small>hair, skin &amp; nails</small></span></label>
+<label><input type="checkbox" name="options" value="Vitamin D3"><span>Vitamin D3 <small>sunshine support</small></span></label>
+<label><input type="checkbox" name="options" value="Glutathione"><span>Glutathione <small>antioxidant support</small></span></label>
+<label><input type="checkbox" name="options" value="Lipo-C"><span>Lipo-C <small>lipotropic blend</small></span></label>
+<label><input type="checkbox" name="options" value="Not sure, help me decide"><span>Not sure, help me decide</span></label>
+</div></div>
+<div class="sub" data-for="IV drip"><p>Select the drip you’re interested in. Your provider will confirm what’s right for you.</p>
+<div class="chips">
+<label><input type="checkbox" name="options" value="Immunity Support"><span>Immunity Support <small>when you feel run down</small></span></label>
+<label><input type="checkbox" name="options" value="Energy Boost"><span>Energy Boost <small>for low-energy days</small></span></label>
+<label><input type="checkbox" name="options" value="Repair &amp; Recovery"><span>Repair &amp; Recovery <small>after a long week</small></span></label>
+<label><input type="checkbox" name="options" value="Hangover Relief"><span>Hangover Relief <small>rehydrate and reset</small></span></label>
+<label><input type="checkbox" name="options" value="Not sure, help me decide"><span>Not sure, help me decide</span></label>
+</div></div>
+</div>
+</div>
+<label class="f"><span class="cap">Full name</span><input class="t" name="name" required autocomplete="name"></label>
+<div class="row">
+<label class="f"><span class="cap">Phone</span><input class="t" name="phone" type="tel" required autocomplete="tel"></label>
+<label class="f"><span class="cap">Email</span><input class="t" name="email" type="email" required autocomplete="email"></label>
+</div>
+<div class="row">
+<label class="f"><span class="cap">Preferred date</span><input class="t" name="date" type="date" required></label>
+<label class="f"><span class="cap">Preferred time</span><select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+</div>
+<label class="f"><span class="cap">Notes (optional)</span><textarea name="notes" rows="2"></textarea></label>
+<button class="btn" type="submit">Request appointment</button>
+<p class="note">This is a request, not a confirmed booking. Please don’t include sensitive medical details here.</p>
+</form>
+
+<div id="done"><h2>Thank you</h2><p>Your email app should have opened with your request. Send it and we’ll confirm your appointment soon.</p></div>
+
+<footer>Miami, FL · @sknbliss_aesthetics<br>© 2026 SKN Bliss Aesthetics</footer>
+</div>
+
+<script>
+var BOOKING_EMAIL = "SKNBlissAesthetics@gmail.com";
+document.querySelector('input[type=date]').min = new Date().toISOString().split('T')[0];
+function showPanel(){var s=document.querySelector('input[name=service]:checked').value;document.querySelectorAll('.sub').forEach(function(p){var on=p.getAttribute('data-for')===s;p.style.display=on?'block':'none';if(!on)p.querySelectorAll('input').forEach(function(i){i.checked=false;});});}
+document.querySelectorAll('input[name=service]').forEach(function(r){r.addEventListener('change',showPanel);});
+showPanel();
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  var fd = new FormData(e.target); var v = Object.fromEntries(fd.entries()); var opts = fd.getAll('options').join(', ');
+  var body = "Name: "+v.name+"\nPhone: "+v.phone+"\nEmail: "+v.email+"\nService: "+v.service+(opts?"\nDetails: "+opts:"")+"\nPreferred date: "+v.date+"\nPreferred time: "+v.time+"\nNotes: "+(v.notes||"-");
+  var url = "mailto:"+BOOKING_EMAIL+"?subject="+encodeURIComponent("Appointment request: "+v.service)+"&body="+encodeURIComponent(body);
+  e.target.style.display='none';
+  document.getElementById('done').style.display='block';
+  window.location.href = url;
+});
+</script>
+</body>
+</html>
