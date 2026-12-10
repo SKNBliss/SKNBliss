@@ -29,11 +29,13 @@ form{display:grid;gap:26px}
 .chips span small{color:var(--muted);font-size:.78rem}
 .chips input:checked+span{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.policy{display:grid;gap:14px;border:1px solid var(--line);padding:18px}.ck{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:.85rem;color:var(--text);letter-spacing:0;text-transform:none;font-weight:300;cursor:pointer}.ck input{width:18px;height:18px;margin-top:3px;accent-color:var(--gold)}
 .sub{display:none;margin-top:14px;padding:18px;border:1px solid var(--line)}.sub p{margin:0 0 12px;color:var(--muted);font-size:.92rem}.sub .chips{margin-top:0}.sub .chips span{padding:12px 14px;font-size:.92rem}
 .f{display:grid;gap:8px}
-input.t,select,textarea{width:100%;font:300 1rem Jost,sans-serif;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+input.t,select,textarea{width:100%;font:300 1rem Jost,sans-serif;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:0;padding:14px 16px;min-height:50px}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
 select option{color:#1c1a18}
-input.t:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--gold)}
+input.t:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 .btn{justify-self:center;background:var(--ink);color:var(--on-ink);border:1px solid var(--ink);padding:17px 40px;font:500 .72rem Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;width:100%}
@@ -59,40 +61,57 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding-top:36px}
 <div>
 <div class="cap">Service</div>
 <div class="chips">
-<label><input type="radio" name="service" value="Botox consultation" checked><span>Botox consultation <small>Start here</small></span></label>
+<label><input type="radio" name="service" value="Consultation" checked><span>Consultation <small>any service</small></span></label>
 <label><input type="radio" name="service" value="Botox treatment"><span>Botox treatment</span></label>
-<label><input type="radio" name="service" value="Medical weight loss consultation"><span>Medical weight loss</span></label>
+<label><input type="radio" name="service" value="Medical weight loss program"><span>Medical weight loss <small>monthly program</small></span></label>
 <label><input type="radio" name="service" value="Vitamin shot"><span>Vitamin shot</span></label>
 <label><input type="radio" name="service" value="IV drip"><span>IV drip</span></label>
 </div>
-<div class="sub" data-for="Botox consultation"><p>Every great result starts with a conversation. We’ll sit down one-on-one, and you’ll feel heard, never rushed or pressured. I’ll listen to your goals, answer your questions honestly and map out a natural, personalized plan that’s made for you. Your individuality is the blueprint.</p></div>
-<div class="sub" data-for="Botox treatment"><p>Select the areas you’d like treated. We’ll confirm the plan at your visit.</p>
+<div class="sub" data-for="Consultation"><p>Let’s talk about your goals and create a personalized plan made for you. A consultation can be for any service.</p>
+<p>What would you like to talk about?</p>
+<div class="chips">
+<label><input type="checkbox" name="options" value="Botox"><span>Botox</span></label>
+<label><input type="checkbox" name="options" value="Medical weight loss"><span>Medical weight loss</span></label>
+<label><input type="checkbox" name="options" value="Vitamin shots"><span>Vitamin shots</span></label>
+<label><input type="checkbox" name="options" value="IV drips"><span>IV drips</span></label>
+<label><input type="checkbox" name="options" value="Not sure yet"><span>Not sure yet</span></label>
+</div>
+<p style="color:var(--text);margin-top:14px"><strong>Complimentary consultation.</strong> In person or on Zoom.</p></div>
+<div class="sub" data-for="Botox treatment"><p>Dysport is $7 per unit. Your total depends on your assessment. Select the areas you’re interested in:</p>
 <div class="chips">
 <label><input type="checkbox" name="options" value="Forehead lines"><span>Forehead lines</span></label>
 <label><input type="checkbox" name="options" value="Frown lines (11s)"><span>Frown lines (11s)</span></label>
 <label><input type="checkbox" name="options" value="Crow’s feet"><span>Crow’s feet</span></label>
+<label><input type="checkbox" name="options" value="Bunny lines"><span>Bunny lines</span></label>
+<label><input type="checkbox" name="options" value="Brow lift"><span>Brow lift</span></label>
+<label><input type="checkbox" name="options" value="Temples"><span>Temples</span></label>
+<label><input type="checkbox" name="options" value="Lip flip"><span>Lip flip</span></label>
+<label><input type="checkbox" name="options" value="Gummy smile"><span>Gummy smile</span></label>
+<label><input type="checkbox" name="options" value="DAO (downturned mouth corners)"><span>DAO <small>downturned mouth corners</small></span></label>
+<label><input type="checkbox" name="options" value="Chin"><span>Chin <small>dimpled or pebbly</small></span></label>
+<label><input type="checkbox" name="options" value="Masseters (jaw)"><span>Masseters <small>jaw slimming or clenching</small></span></label>
 <label><input type="checkbox" name="options" value="Neck"><span>Neck</span></label>
 <label><input type="checkbox" name="options" value="Trap Tox"><span>Trap Tox</span></label>
 <label><input type="checkbox" name="options" value="Hyperhidrosis (excessive sweating)"><span>Hyperhidrosis <small>excess sweating</small></span></label>
 <label><input type="checkbox" name="options" value="Not sure, help me decide"><span>Not sure, help me decide</span></label>
 </div></div>
-<div class="sub" data-for="Medical weight loss consultation"><p>A one-on-one visit to review your health history and goals, and see whether a medical weight loss program is right for you.</p></div>
-<div class="sub" data-for="Vitamin shot"><p>Select the shots you’re interested in. We’ll confirm what we currently have available when we reach out.</p>
+<div class="sub" data-for="Medical weight loss program"><p>A provider-guided monthly program. Your monthly plan includes your medication vial and 4 weekly injections. Start with a consultation to review your health history and goals and see if it’s right for you.</p><p style="color:var(--text)"><strong>Monthly program: from $299</strong></p></div>
+<div class="sub" data-for="Vitamin shot"><p>Select the shots you’re interested in. We’ll confirm availability when we reach out.</p>
 <div class="chips">
-<label><input type="checkbox" name="options" value="B12"><span>B12 <small>energy support</small></span></label>
-<label><input type="checkbox" name="options" value="B-Complex"><span>B-Complex <small>everyday wellness</small></span></label>
-<label><input type="checkbox" name="options" value="Biotin"><span>Biotin <small>hair, skin &amp; nails</small></span></label>
-<label><input type="checkbox" name="options" value="Vitamin D3"><span>Vitamin D3 <small>sunshine support</small></span></label>
-<label><input type="checkbox" name="options" value="Glutathione"><span>Glutathione <small>antioxidant support</small></span></label>
-<label><input type="checkbox" name="options" value="Lipo-C"><span>Lipo-C <small>lipotropic blend</small></span></label>
+<label><input type="checkbox" name="options" value="B12"><span>B12 <small>energy support · $30</small></span></label>
+<label><input type="checkbox" name="options" value="B-Complex"><span>B-Complex <small>everyday wellness · $30</small></span></label>
+<label><input type="checkbox" name="options" value="Biotin"><span>Biotin <small>hair, skin &amp; nails · $30</small></span></label>
+<label><input type="checkbox" name="options" value="Vitamin D3"><span>Vitamin D3 <small>sunshine support · $35</small></span></label>
+<label><input type="checkbox" name="options" value="Glutathione"><span>Glutathione <small>antioxidant support · $55</small></span></label>
+<label><input type="checkbox" name="options" value="Lipo-C"><span>Lipo-C <small>lipotropic blend · $40</small></span></label>
 <label><input type="checkbox" name="options" value="Not sure, help me decide"><span>Not sure, help me decide</span></label>
 </div></div>
 <div class="sub" data-for="IV drip"><p>Select the drip you’re interested in. Your provider will confirm what’s right for you.</p>
 <div class="chips">
-<label><input type="checkbox" name="options" value="Immunity Support"><span>Immunity Support <small>when you feel run down</small></span></label>
-<label><input type="checkbox" name="options" value="Energy Boost"><span>Energy Boost <small>for low-energy days</small></span></label>
-<label><input type="checkbox" name="options" value="Repair &amp; Recovery"><span>Repair &amp; Recovery <small>after a long week</small></span></label>
-<label><input type="checkbox" name="options" value="Hangover Relief"><span>Hangover Relief <small>rehydrate and reset</small></span></label>
+<label><input type="checkbox" name="options" value="Immunity Support"><span>Immunity Support <small>when you feel run down · $169</small></span></label>
+<label><input type="checkbox" name="options" value="Energy Boost"><span>Energy Boost <small>for low-energy days · $169</small></span></label>
+<label><input type="checkbox" name="options" value="Repair &amp; Recovery"><span>Repair &amp; Recovery <small>after a long week · $199</small></span></label>
+<label><input type="checkbox" name="options" value="Hangover Relief"><span>Hangover Relief <small>rehydrate and reset · $189</small></span></label>
 <label><input type="checkbox" name="options" value="Not sure, help me decide"><span>Not sure, help me decide</span></label>
 </div></div>
 </div>
@@ -107,6 +126,11 @@ footer{text-align:center;color:var(--muted);font-size:.78rem;padding-top:36px}
 <label class="f"><span class="cap">Preferred time</span><select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
 </div>
 <label class="f"><span class="cap">Notes (optional)</span><textarea name="notes" rows="2"></textarea></label>
+<div class="policy">
+<div class="cap">Policies</div>
+<label class="ck"><input type="checkbox" name="agree_fees" required><span>I understand I should give at least 24 hours’ notice to cancel or reschedule, so my spot can go to someone else.</span></label>
+<label class="ck"><input type="checkbox" name="agree_health" required><span>I understand a consultation is an assessment and doesn’t guarantee treatment. My provider will decide what’s appropriate based on my health history, and results vary. I’m 18 or older and agree to be contacted about my appointment.</span></label>
+</div>
 <button class="btn" type="submit">Request appointment</button>
 <p class="note">This is a request, not a confirmed booking. Please don’t include sensitive medical details here.</p>
 </form>
@@ -125,7 +149,7 @@ showPanel();
 document.getElementById('f').addEventListener('submit', function(e){
   e.preventDefault();
   var fd = new FormData(e.target); var v = Object.fromEntries(fd.entries()); var opts = fd.getAll('options').join(', ');
-  var body = "Name: "+v.name+"\nPhone: "+v.phone+"\nEmail: "+v.email+"\nService: "+v.service+(opts?"\nDetails: "+opts:"")+"\nPreferred date: "+v.date+"\nPreferred time: "+v.time+"\nNotes: "+(v.notes||"-");
+  var body = "Name: "+v.name+"\nPhone: "+v.phone+"\nEmail: "+v.email+"\nService: "+v.service+(opts?"\nDetails: "+opts:"")+"\nPreferred date: "+v.date+"\nPreferred time: "+v.time+"\nNotes: "+(v.notes||"-")+"\nAgreed to policies: Yes";
   var url = "mailto:"+BOOKING_EMAIL+"?subject="+encodeURIComponent("Appointment request: "+v.service)+"&body="+encodeURIComponent(body);
   e.target.style.display='none';
   document.getElementById('done').style.display='block';
